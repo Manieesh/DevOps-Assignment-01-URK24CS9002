@@ -1,0 +1,26 @@
+name: E-commerce CI
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run automated tests
+        working-directory: problem-2-devops-ecommerce
+        run: npm test
+
+      - name: Build Docker image
+        run: docker build -t devops-ecommerce-demo:ci ./problem-2-devops-ecommerce
