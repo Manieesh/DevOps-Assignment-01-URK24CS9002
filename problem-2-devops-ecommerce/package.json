@@ -1,0 +1,14 @@
+{
+  "name": "devops-ecommerce-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small e-commerce demo used to demonstrate automated testing and CI",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
